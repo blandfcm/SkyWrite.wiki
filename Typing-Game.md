@@ -1,6 +1,13 @@
-**Description -** The typing game utilizes all of the hardware resources of the project. The game itself written in pygame. It utilizes a dictionary from https://github.com/first20hours/google-10000-english condensed down to words six letters or less. This is due to the size limitations of the LED Matrix.
+**Description:** The typing game utilizes all of the hardware resources of the project. The game itself written in pygame. It utilizes a dictionary from https://github.com/first20hours/google-10000-english condensed down to words six letters or less. This is due to the size limitations of the LED Matrix.
 
-**Implementation - ** The implementation is quite straight forward. The dictionary is read in and the new line character "\n" is stripped off.
+**Code:**
+* keyboard_typing.py
+* typing.py
+* locationservices.py
+* wordcontroller.py
+* input_triggered_matrix.py
+
+**Implementation:** The implementation is quite straight forward. The dictionary is read in and the new line character "\n" is stripped off.
 
      #Opens a text file for reading
      #Words from text file are 6-letter words filtered from 
