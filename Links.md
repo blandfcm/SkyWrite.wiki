@@ -1,6 +1,6 @@
 **Pygame**
 * http://pygame.org/
 
-**Led Matrix** 
+**LED Matrix** 
 * https://www.adafruit.com/product/607
 
