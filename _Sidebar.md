@@ -7,6 +7,10 @@
 
 **Usage**  
 * [[Running Applications]]
+* [[Typing Game]]
+* [[Typing Spam]]
+* [[Death Star]]
+* [[Drawing Game]]
 
 **Resources:**
 * [[Links]]
