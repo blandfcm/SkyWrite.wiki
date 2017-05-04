@@ -1,2 +1,4 @@
-#Welcome to Skywrite
-**Description:** This project idea is rooted in security. This project will be able to show people the simple and dangerous threat that is posed due to unsecure "free" wifi network. The project is an embedded system designed to fit inside a phone case that will allow a user to deploy a free wifi hotspot. This will then track all the data that is being routed through the device. 
+# Welcome to Skywrite
+
+### Description:  
+This project idea combines many different devices. A Raspberry Pi is the main brain for the operation. It utilizes and LED matrix hat, in order to communicate with a 32x32 LED matrix. It also, communicates with a projector. This allows for various games to be made that utilize a unique Heads up Display (HUD).
