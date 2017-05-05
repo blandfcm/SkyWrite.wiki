@@ -1,5 +1,7 @@
 **See Demo Video [0:43]**
 
+![Typing_Spam](https://github.com/blandfcm/SkyWrite/blob/master/Wiki_Images/typing_spam.png)
+
 **Description:** The is also somewhat of a typing game, just in a different style. This game uses every single button on a keyboard, including the number pad if you have one. Whenever a user presses a key, that character is shot across the screen to the other side. If you just button mash your keyboard then your screen is spammed with characters, hence the name.
 
 **Code:** **All code written by Connor** 
