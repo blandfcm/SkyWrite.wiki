@@ -1,3 +1,5 @@
+**See Demo Video [0:43]**
+
 **Description:** The is also somewhat of a typing game, just in a different style. This game uses every single button on a keyboard, including the number pad if you have one. Whenever a user presses a key, that character is shot across the screen to the other side. If you just button mash your keyboard then your screen is spammed with characters, hence the name.
 
 **Code:** **All code written by Connor** 
