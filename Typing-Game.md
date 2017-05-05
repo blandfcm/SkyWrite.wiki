@@ -1,5 +1,7 @@
 **See Demo Video [0:26]**  
 
+![Typing_Game](https://github.com/blandfcm/SkyWrite/blob/master/Wiki_Images/typing_game.png)
+
 **Description:** The typing game utilizes all of the hardware resources of the project. The game itself written in pygame. It utilizes a dictionary from https://github.com/first20hours/google-10000-english condensed down to words six letters or less. This is due to the size limitations of the LED Matrix.
 
 **Code:** **All code written by us.**
