@@ -1,6 +1,9 @@
 **Home Page**  
 * [[Home]]
 
+**Demo**
+* [[Demo]]
+
 **Installation**  
 * [[Setup Pygame]]   
 * [[Setup LED Matrix]]
