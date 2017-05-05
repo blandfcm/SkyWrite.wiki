@@ -80,11 +80,3 @@ An ethernet or USB Wifi-Adapter for installing libraries
 HDMI Monitor/Projector and cable for displaying the Pi user interface
 
 That does it for the hardware, now we move onto the software
-
-
-
-Software
-
-adafruit rpi-rgb-led-matrix library
-
-
