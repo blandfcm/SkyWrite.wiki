@@ -1,6 +1,6 @@
 **Description:** The Death Star game is an idea based off of the final battle of Star Wars Episode IV - A New Hope. The game featured the player flying an X wing in the Death Star. It was a very promising idea, however, the Pi is not powerful enough to run the game efficiently, so production was stopped on it. However, a lot of the artwork was finished so we have decided to keep it in.
 
-**Code:**
+**Code:** **All code written by us.**
 * All Code in the Death_Star directory
 * All pictures for the game were designed by Connor Blandford
 * pi_animate_test.py
