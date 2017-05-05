@@ -13,4 +13,5 @@
 * [[Drawing Game]]
 
 **Resources:**
+* [[Contributions]]
 * [[Links]]
