@@ -6,7 +6,8 @@
 
 **Installation**  
 * [[Setup Pygame]]   
-* [[Setup LED Matrix]]
+* [[Setup the Matrix (Hardware)]]
+* [[Setup the Matrix (Software)]]
 
 **Usage**  
 * [[Running Applications]]
