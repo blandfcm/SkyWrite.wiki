@@ -21,6 +21,28 @@
 
 Then every second or so "getWord()" is called, and a word is randomly chosen from the list of words. The stipulations are that the word that is selected is not currently on the screen already. This prevents issues of having multiple copies of the same word messing up the rest of the game. 
 
+    def getWord():
+    "generates new word to the screen"
+    found = 1
+
+    while found:
+        selected_word = words[randint(0,size-1)]
+
+        if len(words_on_screen) == 0:
+            found = 0
+        else:
+            for i in range(0, len(words_on_screen)):
+                if selected_word == words_on_screen[i]:
+                    break 
+                elif i == len(words_on_screen)-1:
+                    found = 0
+    
+    words_on_screen.append(selected_word)    
+    new_Word = Keyboard_TypingSprite(selected_word, randint(1,15))
+    return new_Word
+
+Now on the issue of user input. Pygame tracks events that take place during the game. One of those events is a key press. Each key is actually just a number that represents a key. For that reason a comparison must be done in order to see which key is pressed. Since this typing game focuses on just letters, that's all we need to detect from the keyboard.
+
     for event in pygame.event.get():
         if event.type == KEYDOWN:
             if event.key == K_BACKSPACE:
@@ -28,7 +50,7 @@ Then every second or so "getWord()" is called, and a word is randomly chosen fro
             .
             .
 
-Now on the issue of user input. Pygame tracks events that take place during the game. One of those events is a key press. Each key is actually just a number that represents a key. For that reason a comparison must be done in order to see which key is pressed. Since this typing game focuses on just letters, that's all we need to detect from the keyboard. From here the characters are sent to a method for processing. It is in this method, "addToWord" that the information is sent to the LED Matrix. The Python to LED matrix library that we built has a method that takes a string and prints it to the screen. 
+From here the characters are sent to a method for processing. It is in this method, "addToWord" that the information is sent to the LED Matrix. The Python to LED matrix library that we built has a method that takes a string and prints it to the screen. 
 
      matrix.main(typed_word, score)
 
