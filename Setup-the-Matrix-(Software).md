@@ -52,3 +52,8 @@ Clear matrix
 matrix.Clear()
 ```
 --> Sets all LEDs to off
+
+Running the code
+```
+sudo python matrix_code.py
+```
