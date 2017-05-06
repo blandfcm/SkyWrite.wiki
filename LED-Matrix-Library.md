@@ -124,7 +124,6 @@ def overlayAt(x, y, overlay, underlay, stamp):
                     screen[i + x][j + y] = 0
         return screen
 
-
 def displayAt(x, y, disp):
     screen = numpy.zeros((32, 32))
     dRow = len(disp)
@@ -143,7 +142,7 @@ def displayAt(x, y, disp):
 ```
 wordcontroller.py
 ```
-This module handles the displaying of words, characters, numbers, and special characters to the LED matrix. The ASCII characters in this library are represented as 5x7 matrices of 0's and 1's on the LED matrix. I hardcoded the lowercase and uppercase alphabet, numbers 0-9, and various special characters 5x7 matrices into the separate ```.txt``` files below:
+This module handles the Pix representation of words, characters, numbers, and special characters to the LED matrix. The ASCII characters in this library are represented as 5x7 matrices of 0's and 1's on the LED matrix. I hardcoded the lowercase and uppercase alphabet, numbers 0-9, and various special characters 5x7 matrices into the separate ```.txt``` files below:
 ```
 upper-letters.txt
 lower_case.txt
@@ -213,8 +212,8 @@ def getSpecialCharacters():
     return special
 ```
 These methods are called by the **Pix fetching methods** in order to get the Pix representation of the given ASCII character(s):
+Returns the pix of the given special character
 ```
-# Returns the pix of the given special character
 def specialtopix(special):
     # Special cases
     if special == 'quote':
@@ -236,8 +235,9 @@ def specialtopix(special):
         for i in range(0, 5):
             pix_char[i][j] = special_pix[specialIdx][i][j]
     return pix_char
-
-# Returns the pix representation of the given text string
+```
+Returns the pix representation of the given text string
+```
 def stringtopix(text):
     textlen = len(text)
     pix_word = numpy.zeros((textlen * 5, 7))
@@ -266,8 +266,9 @@ def stringtopix(text):
             pix_word = overlayAt(i * 5, 0, numpy.zeros((5,7)), pix_word, 1)
 
     return pix_word
-
-# Returns the uppercase pix representation of the given alphabetical character
+```
+Returns the uppercase pix representation of the given alphabetical character
+```
 def chartopix(letter):
     pix_char = numpy.zeros((5, 7))
     alphU = getUpper()
@@ -288,6 +289,13 @@ def chartopix(letter):
 ```
 shapes.py
 ```
+This module handles the Pix representation of certain shapes, as well as their orientations and fill. ```shapes``` utilizes ```numpy``` and ```locationservices```:
+```
+import numpy
+from locationservices import *
+```
+The methods themselves are fairly standard, so I will just show what each ```shape``` method would produce when given a general geometric length of 5:
+![](https://github.com/blandfcm/SkyWrite/blob/master/Wiki_Images/shapes_pix.png)
 
 
 
