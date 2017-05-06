@@ -144,7 +144,7 @@ def overlayAt(x, y, overlay, underlay, stamp):
         return screen
 ```
 
-2.
+## **2. Word Controller**
 ```
 wordcontroller.py
 ```
@@ -155,7 +155,6 @@ lower_case.txt
 numbers.txt
 special_characters.txt
 ```
-*I apologize for the uncoordinated naming scheme, I was very tired and forgot to change it*
 Before getting into the functionality, ```wordcontroller``` utilizes methods from ```numpy```, ```string```, and ```locationservices```, as well as the hardcoded indices of each character within the alphabet and special character Pix ```.txt``` file:
 ```
 import numpy, string
@@ -165,8 +164,11 @@ alph = "abcdefghijklmnopqrstuvwxyz"
 special_char = "!q#$%&'()*+,-./:;<=>?(|)ab"
 ```
 ```wordcontroller``` functionality can be separated into two fields:
+
 **Asset Management ("Getting the character Pix")** and **Pix Fetching Methods ("Give me this thing's Pix")**
+
 The methods ```getUpper()```, ```getLower()```, ```getNumbers()```, and ```getSpecialCharacters()``` return a list of 5x7 character Pix it parses from the above ```.txt``` files.
+
 **Code**
 ```
 def getUpper():
@@ -218,6 +220,7 @@ def getSpecialCharacters():
     return special
 ```
 These methods are called by the **Pix fetching methods** in order to get the Pix representation of the given ASCII character(s):
+
 Returns the pix of the given special character
 ```
 def specialtopix(special):
@@ -291,7 +294,7 @@ def chartopix(letter):
     return pix_char
 ```
 
-3.
+## **3. Shapes**
 ```
 shapes.py
 ```
@@ -304,8 +307,10 @@ The methods themselves are fairly standard, so I will just show what each ```sha
 ![](https://github.com/blandfcm/SkyWrite/blob/master/Wiki_Images/shapes_pix.png)
 
 
-**Other Stuffs**
+## **Other Stuffs**
+
 ```matrix_printer.py``` prints out a Pix matrix to the command line/terminal. This is a useful tool for running/debugging/testing code without needing to use the LED matrix. To use it, you'll need to import it ```import matrix_printer``` and just replace any instance where you'd draw to the matrix (i.e. ```matrix.SetPixel(x,y,255,0,0)```) with ```print_to_matrix_default(display_object0.pix)``` and it will print out the 2D matrix of 0's and 1's to the command line/terminal.
+
 **Code**
 ```
 import numpy
