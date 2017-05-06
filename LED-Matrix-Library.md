@@ -75,6 +75,11 @@ displayAt(x, y, disp)
 ```
 ```displayAt``` is used for placing only one display object's Pix on a blank LED matrix at the specified (x, y) coordinates. So it's usability is fairly limited beyond prototyping new designs and testing new library implementations.
 The most essential part of the library is the ```overlayAt``` function, which takes two display object's Pix and displays one of them (```overlay```) on top of the other (```underlay```) at the specified (x, y) coordinates relative to the ```underlay```. The ```stamp``` parameter specifies the type of overlay the function will perform:
-```overlay``` or foreground                    ```underlay``` or background
-![](https://github.com/blandfcm/SkyWrite/blob/master/Wiki_Images/stamp_example_overlay.png) ![](https://github.com/blandfcm/SkyWrite/blob/master/Wiki_Images/stamp_example_underlay.png)
-```stamp = 1```
+
+![](https://github.com/blandfcm/SkyWrite/blob/master/Wiki_Images/example_overlayAt.png)
+
+```stamp = 1``` would produce:
+![](https://github.com/blandfcm/SkyWrite/blob/master/Wiki_Images/stamp_example_stamped.png)
+
+While ```stamp = 0``` would produce:
+![](https://github.com/blandfcm/SkyWrite/blob/master/Wiki_Images/stamp_example_not_stamped.png)
