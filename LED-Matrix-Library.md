@@ -65,10 +65,11 @@ This method was utilized in the Drawing Game for placing shapes since the next s
 
 *Side note: This library uses a pre-existing library called ```numpy``` which is a very useful tool I utilized for initializing the Pix 2D matrices.*
 
+
 ### **Functionality**
 The Library's main functionality stems from three main modules:
 
-1.
+## **1. Location Services**
 ```
 locationservices.py
 ```
@@ -80,17 +81,31 @@ displayAt(x, y, disp)
 ```displayAt``` is used for placing only one display object's Pix on a blank LED matrix at the specified (x, y) coordinates. So it's usability is fairly limited beyond prototyping new designs and testing new library implementations.
 **Code**
 ```
-
+def displayAt(x, y, disp):
+    screen = numpy.zeros((32, 32))
+    dRow = len(disp)
+    dCol = len(disp[0])
+    # checks that (x, y) coordinates are in bounds of LED matrix
+    if (x < 0 or x > 31 or y < 0 or y > 31):
+         return screen
+    # displays disp on screen at (x, y) coordinates
+    for j in range(0, dCol):
+        for i in range(0, dRow):
+            screen[i+x][j+y] = disp[i][j]
+    return screen
 ```
 The most essential part of the library is the ```overlayAt``` function, which takes two display object's Pix and displays one of them (```overlay```) on top of the other (```underlay```) at the specified (x, y) coordinates relative to the ```underlay```. The ```stamp``` parameter specifies the type of overlay the function will perform:
 
 ![](https://github.com/blandfcm/SkyWrite/blob/master/Wiki_Images/example_overlayAt.png)
 
 ```stamp = 1``` would produce:
+
 ![](https://github.com/blandfcm/SkyWrite/blob/master/Wiki_Images/stamp_example_stamped.png)
 
 While ```stamp = 0``` would produce:
+
 ![](https://github.com/blandfcm/SkyWrite/blob/master/Wiki_Images/stamp_example_not_stamped.png)
+
 **Code**
 ```
 #!/usr/bin/python
@@ -127,19 +142,6 @@ def overlayAt(x, y, overlay, underlay, stamp):
                 else:
                     screen[i + x][j + y] = 0
         return screen
-
-def displayAt(x, y, disp):
-    screen = numpy.zeros((32, 32))
-    dRow = len(disp)
-    dCol = len(disp[0])
-    # checks that (x, y) coordinates are in bounds of LED matrix
-    if (x < 0 or x > 31 or y < 0 or y > 31):
-         return screen
-    # displays disp on screen at (x, y) coordinates
-    for j in range(0, dCol):
-        for i in range(0, dRow):
-            screen[i+x][j+y] = disp[i][j]
-    return screen
 ```
 
 2.
