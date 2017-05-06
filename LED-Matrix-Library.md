@@ -1,7 +1,7 @@
 ### **Main concepts:**
 Before getting into the functionality of the library, we need to go over a few basic concepts and terminology used throughout the code and it's explanation.
 
-## **Display Object**
+## Display Object
 ```
 display_object.py
 ```
@@ -29,7 +29,7 @@ This class is used to define an object being displayed on the LED matrix. Displa
         # what kind of shape/thing this display object is
         self.id = -1
 ```
-## **Pix**
+## Pix
 
 Pix is a term used to describe which LED's are on "1" or off "0" in the display object's area. The pix variable is a 2D matrix of 0's and 1's, an example of it's functionality is shown below:
 ```
@@ -40,7 +40,9 @@ Pix is a term used to describe which LED's are on "1" or off "0" in the display 
 1 0 1 0 1
 ```
 Would be displayed as: 
+
 ![](https://github.com/blandfcm/SkyWrite/blob/master/Wiki_Images/pix_example.png)
+
 **Clearing Pix**
 
 The ```display_object``` class has a ```clear()``` method which simply sets the object's pix to 0, effectively "clearing" or turning off the LEDs.
@@ -61,9 +63,11 @@ The ```display_object``` class also has a method which resets all the variables 
 ```
 This method was utilized in the Drawing Game for placing shapes since the next shape could have different characteristics from the last.
 
-*This library uses a pre-existing library called ```numpy``` which is a very useful tool I utilized for initializing the Pix 2D matrices.*
+*Side note: This library uses a pre-existing library called ```numpy``` which is a very useful tool I utilized for initializing the Pix 2D matrices.*
 
+### **Functionality**
 The Library's main functionality stems from three main modules:
+
 1.
 ```
 locationservices.py
