@@ -74,6 +74,10 @@ overlayAt(x, y, overlay, underlay, stamp)
 displayAt(x, y, disp)
 ```
 ```displayAt``` is used for placing only one display object's Pix on a blank LED matrix at the specified (x, y) coordinates. So it's usability is fairly limited beyond prototyping new designs and testing new library implementations.
+**Code**
+```
+
+```
 The most essential part of the library is the ```overlayAt``` function, which takes two display object's Pix and displays one of them (```overlay```) on top of the other (```underlay```) at the specified (x, y) coordinates relative to the ```underlay```. The ```stamp``` parameter specifies the type of overlay the function will perform:
 
 ![](https://github.com/blandfcm/SkyWrite/blob/master/Wiki_Images/example_overlayAt.png)
@@ -83,3 +87,97 @@ The most essential part of the library is the ```overlayAt``` function, which ta
 
 While ```stamp = 0``` would produce:
 ![](https://github.com/blandfcm/SkyWrite/blob/master/Wiki_Images/stamp_example_not_stamped.png)
+**Code**
+```
+#!/usr/bin/python
+
+import numpy
+from matrix_printer import *
+
+def overlayAt(x, y, overlay, underlay, stamp):
+    screen = numpy.zeros((len(underlay[0]), len(underlay)))
+    dRow = len(overlay)
+    dCol = len(overlay[0])
+    # checks that (x, y) coordinates are in bounds of LED matrix
+    if (x < 0 or x > 31 or y < 0 or y > 31):
+        return screen
+    # copies underlay -> screen so pix outside of overlay dimensions aren't lost
+    for j in range(len(underlay[0])):
+        for i in range(len(underlay)):
+            screen[i][j] = underlay[i][j]
+    if(stamp):
+        for j in range(0, dCol):
+            for i in range(0, dRow):
+                # "on" pix determined by both overlay and underlay
+                if overlay[i][j] == 1 or underlay[i+x][j+y] == 1:
+                    screen[i+x][j+y] = 1
+                else:
+                    screen[i+x][j+y] = 0
+        return screen
+    else:
+        for j in range(0, dCol):
+            for i in range(0, dRow):
+                # "on" pix determined only by overlay
+                if overlay[i][j] == 1:
+                    screen[i + x][j + y] = 1
+                else:
+                    screen[i + x][j + y] = 0
+        return screen
+
+
+def displayAt(x, y, disp):
+    screen = numpy.zeros((32, 32))
+    dRow = len(disp)
+    dCol = len(disp[0])
+    # checks that (x, y) coordinates are in bounds of LED matrix
+    if (x < 0 or x > 31 or y < 0 or y > 31):
+         return screen
+    # displays disp on screen at (x, y) coordinates
+    for j in range(0, dCol):
+        for i in range(0, dRow):
+            screen[i+x][j+y] = disp[i][j]
+    return screen
+```
+
+2.
+```
+wordcontroller.py
+```
+This module handles the displaying of words, characters, numbers, and special characters to the LED matrix. The ASCII characters in this library are represented as 5x7 matrices of 0's and 1's on the LED matrix. I hardcoded the lowercase and uppercase alphabet, numbers 0-9, and various special characters 5x7 matrices into the separate .txt files below:
+```
+upper-letters.txt
+lower_case.txt
+numbers.txt
+special_characters.txt
+```
+*I apologize for the uncoordinated naming scheme, I was very tired and forgot to change it*
+```wordcontroller``` functionality can be separated into two fields:
+**Asset Management aka "Getting the character Pix"** and **Pix Fetching Methods aka "Give me this thing's Pix"**
+
+3.
+```
+shapes.py
+```
+
+
+
+**Other Stuffs**
+lower_case.txt
+uppercase
+numbers
+special characters
+
+matrix_printer - prints out Pix matrix, useful for running/debugging/testing code without needing to use the LED matrix. To use it, you'll need to import it ```import matrix_printer``` and just replace any instance where you'd draw to the matrix (i.e. ```matrix.SetPixel(x,y,255,0,0)```) with ```print_to_matrix_default(display_object0.pix)``` and it will print out the 2D matrix of 0's and 1's to the command line/terminal.
+**Code**
+```
+import numpy
+
+def print_to_matrix_default(thing):
+    dRow = len(thing)
+    dCol = len(thing[0])
+    for y in range(0, dCol):
+        for x in range(0, dRow):
+            print(int(thing[x][y])),
+        print('\n')
+
+```
