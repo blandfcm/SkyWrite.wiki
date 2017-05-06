@@ -143,7 +143,7 @@ def displayAt(x, y, disp):
 ```
 wordcontroller.py
 ```
-This module handles the displaying of words, characters, numbers, and special characters to the LED matrix. The ASCII characters in this library are represented as 5x7 matrices of 0's and 1's on the LED matrix. I hardcoded the lowercase and uppercase alphabet, numbers 0-9, and various special characters 5x7 matrices into the separate .txt files below:
+This module handles the displaying of words, characters, numbers, and special characters to the LED matrix. The ASCII characters in this library are represented as 5x7 matrices of 0's and 1's on the LED matrix. I hardcoded the lowercase and uppercase alphabet, numbers 0-9, and various special characters 5x7 matrices into the separate ```.txt``` files below:
 ```
 upper-letters.txt
 lower_case.txt
@@ -151,8 +151,138 @@ numbers.txt
 special_characters.txt
 ```
 *I apologize for the uncoordinated naming scheme, I was very tired and forgot to change it*
+Before getting into the functionality, ```wordcontroller``` utilizes methods from ```numpy```, ```string```, and ```locationservices```, as well as the hardcoded indices of each character within the alphabet and special character Pix ```.txt``` file:
+```
+import numpy, string
+from locationservices import *
+
+alph = "abcdefghijklmnopqrstuvwxyz"
+special_char = "!q#$%&'()*+,-./:;<=>?(|)ab"
+```
 ```wordcontroller``` functionality can be separated into two fields:
-**Asset Management aka "Getting the character Pix"** and **Pix Fetching Methods aka "Give me this thing's Pix"**
+**Asset Management ("Getting the character Pix")** and **Pix Fetching Methods ("Give me this thing's Pix")**
+The methods ```getUpper()```, ```getLower()```, ```getNumbers()```, and ```getSpecialCharacters()``` return a list of 5x7 character Pix it parses from the above ```.txt``` files.
+**Code**
+```
+def getUpper():
+    upper = numpy.zeros((26, 5, 7))
+
+    lines = [line.rstrip('\n') for line in open('upper-letters.txt')]
+    lcount = 0
+    for i in range(0, 26):
+        for k in range(0, 7):
+            for j in range(0, 5):
+                upper[i][j][k] = lines[lcount][j]
+            lcount = lcount + 1
+    return upper
+
+def getLower():
+    lower = numpy.zeros((26, 5, 7))
+
+    lines = [line.rstrip('\n') for line in open('lower_case.txt')]
+    lcount = 0
+    for i in range(0, 26):
+        for k in range(0, 7):
+            for j in range(0, 5):
+                lower[i][j][k] = lines[lcount][j]
+            lcount = lcount + 1
+    return lower
+
+def getNumbers():
+    number = numpy.zeros((10, 5, 7))
+
+    lines = [line.rstrip('\n') for line in open('numbers.txt')]
+    lcount = 0
+    for i in range(0, 10):
+        for k in range(0, 7):
+            for j in range(0, 5):
+                number[i][j][k] = lines[lcount][j]
+            lcount = lcount + 1
+    return number
+
+def getSpecialCharacters():
+    special = numpy.zeros((26, 5, 7))
+
+    lines = [line.rstrip('\n') for line in open('special_characters.txt')]
+    lcount = 0
+    for i in range(0, 26):
+        for k in range(0, 7):
+            for j in range(0, 5):
+                special[i][j][k] = lines[lcount][j]
+            lcount = lcount + 1
+    return special
+```
+These methods are called by the **Pix fetching methods** in order to get the Pix representation of the given ASCII character(s):
+```
+# Returns the pix of the given special character
+def specialtopix(special):
+    # Special cases
+    if special == 'quote':
+        special = "q"
+    elif special == 'arrow_right':
+        special = "a"
+    elif special == 'arrow_left':
+        special = "b"
+    pix_char = numpy.zeros((5, 7))
+    special_pix = getSpecialCharacters()
+    specialIdx = special_char.find(special)
+    if specialIdx < 0:
+        pix_char[0][0] = 1
+        return pix_char
+    if specialIdx > 25:
+        pix_char[0][3] = 1
+        return pix_char
+    for j in range(0, 7):
+        for i in range(0, 5):
+            pix_char[i][j] = special_pix[specialIdx][i][j]
+    return pix_char
+
+# Returns the pix representation of the given text string
+def stringtopix(text):
+    textlen = len(text)
+    pix_word = numpy.zeros((textlen * 5, 7))
+    if len(text) > 6:
+        print('stringtopix->text @param too big')
+        return pix_word
+
+    alphU = getUpper()
+    alphL = getLower()
+    alphS = getSpecialCharacters()
+    alphN = getNumbers()
+
+    for i in range(0, textlen):
+        if len(set(string.ascii_lowercase).intersection(text[i])) > 0:
+            idx = alph.index(text[i].lower())
+            pix_word = overlayAt(i * 5, 0, alphL[idx][:][:], pix_word, 1)
+        elif len(set(string.ascii_uppercase).intersection(text[i])) > 0:
+            idx = alph.index(text[i].lower())
+            pix_word = overlayAt(i*5,0, alphU[idx][:][:],pix_word,1)
+        elif len(set(string.punctuation).intersection(text[i])) > 0:
+            pix_word = overlayAt(i * 5, 0, specialtopix(text[i]), pix_word, 1)
+        elif len(set(string.digits).intersection(text[i])) > 0:
+            idx = string.digits.index(text[i])
+            pix_word = overlayAt(i * 5, 0, alphN[idx][:][:], pix_word, 1)
+        else:
+            pix_word = overlayAt(i * 5, 0, numpy.zeros((5,7)), pix_word, 1)
+
+    return pix_word
+
+# Returns the uppercase pix representation of the given alphabetical character
+def chartopix(letter):
+    pix_char = numpy.zeros((5, 7))
+    alphU = getUpper()
+    alphIdx = alph.find(letter.lower())
+    if alphIdx < 0:
+        pix_char[0][0] = 1
+        return pix_char
+    if alphIdx > 25:
+        pix_char[0][3] = 1
+        return pix_char
+    for j in range(0, 7):
+        for i in range(0, 5):
+            pix_char[i][j] = alphU[alphIdx][i][j]
+    return pix_char
+```
 
 3.
 ```
