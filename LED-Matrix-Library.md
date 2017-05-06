@@ -298,14 +298,8 @@ The methods themselves are fairly standard, so I will just show what each ```sha
 ![](https://github.com/blandfcm/SkyWrite/blob/master/Wiki_Images/shapes_pix.png)
 
 
-
 **Other Stuffs**
-lower_case.txt
-uppercase
-numbers
-special characters
-
-matrix_printer - prints out Pix matrix, useful for running/debugging/testing code without needing to use the LED matrix. To use it, you'll need to import it ```import matrix_printer``` and just replace any instance where you'd draw to the matrix (i.e. ```matrix.SetPixel(x,y,255,0,0)```) with ```print_to_matrix_default(display_object0.pix)``` and it will print out the 2D matrix of 0's and 1's to the command line/terminal.
+```matrix_printer.py``` prints out a Pix matrix to the command line/terminal. This is a useful tool for running/debugging/testing code without needing to use the LED matrix. To use it, you'll need to import it ```import matrix_printer``` and just replace any instance where you'd draw to the matrix (i.e. ```matrix.SetPixel(x,y,255,0,0)```) with ```print_to_matrix_default(display_object0.pix)``` and it will print out the 2D matrix of 0's and 1's to the command line/terminal.
 **Code**
 ```
 import numpy
@@ -317,5 +311,4 @@ def print_to_matrix_default(thing):
         for x in range(0, dRow):
             print(int(thing[x][y])),
         print('\n')
-
 ```
