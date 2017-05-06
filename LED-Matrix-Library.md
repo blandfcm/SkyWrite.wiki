@@ -1,7 +1,7 @@
-Main concepts:
+### **Main concepts:**
 Before getting into the functionality of the library, we need to go over a few basic concepts and terminology used throughout the code and it's explanation.
 
-**Display Object**
+## **Display Object**
 ```
 display_object.py
 ```
@@ -29,7 +29,7 @@ This class is used to define an object being displayed on the LED matrix. Displa
         # what kind of shape/thing this display object is
         self.id = -1
 ```
-**Pix**
+## **Pix**
 
 Pix is a term used to describe which LED's are on "1" or off "0" in the display object's area. The pix variable is a 2D matrix of 0's and 1's, an example of it's functionality is shown below:
 ```
