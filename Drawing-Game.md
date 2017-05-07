@@ -88,30 +88,43 @@ Below is a flow diagram of the state machine, with the user input being indicate
 ![](https://github.com/blandfcm/SkyWrite/blob/master/Wiki_Images/DrawingGame-StateMachine.jpg)
 
 ## **States**
+
 **Start**
 Provides a buffer between running the program and the actual start of the game.
+
 **Select**
 Resets the ```shape``` variables and prompts the user in selecting a new shape.
+
 **Create**
 Initializes ```layer``` environment to include the newly selected shape onto ```canvas```.
+
 **Edit**
 Updates the ```layer``` with the current state of ```shape``` overlayed onto ```canvas```.
+
 **Move Up**
 Decrements ```shape``` y coordinate ```shape.y``` to move the shape up on the matrix
+
 **Move Down**
 Increments ```shape``` y coordinate ```shape.y``` to move the shape down on the matrix
+
 **Move Left**
 Decrements ```shape``` x coordinate ```shape.x``` to move the shape left on the matrix
+
 **Move Up**
 Increments ```shape``` x coordinate ```shape.x``` to move the shape right on the matrix
+
 **Rotate**
 Changes ```shape``` Pix ```shape.pix``` based on it's current orientation ```shape.orientation```
+
 **Place**
 Places ```shape``` onto ```canvas``` by overlaying ```shape.pix``` onto ```canvas.pix``` at (x, y) coordinates ```(shape.x, shape.y)```
+
 **Delete**
 "Deletes" ```shape``` by jumping to **Select** state without placing ```shape``` to ```canvas``` (i.e. Doesn't save ```shape```)
+
 **Clear Canvas**
 Clears ```canvas``` by calling ```canvas.clear()``` and ```matrix.clear_matrix()```
+
 **End Program**
 Quits program
 
