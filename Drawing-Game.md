@@ -116,15 +116,15 @@ Increments ```shape``` x coordinate ```shape.x``` to move the shape right on the
 **Rotate** - 
 Changes ```shape``` Pix ```shape.pix``` based on it's current orientation ```shape.orientation```
 
-**Place**
+**Place** - 
 Places ```shape``` onto ```canvas``` by overlaying ```shape.pix``` onto ```canvas.pix``` at (x, y) coordinates ```(shape.x, shape.y)```
 
-**Delete**
+**Delete** - 
 "Deletes" ```shape``` by jumping to **Select** state without placing ```shape``` to ```canvas``` (i.e. Doesn't save ```shape```)
 
-**Clear Canvas**
+**Clear Canvas** - 
 Clears ```canvas``` by calling ```canvas.clear()``` and ```matrix.clear_matrix()```
 
-**End Program**
+**End Program** - 
 Quits program
 
