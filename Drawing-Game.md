@@ -89,31 +89,31 @@ Below is a flow diagram of the state machine, with the user input being indicate
 
 ## **States**
 
-**Start**
+**Start** - 
 Provides a buffer between running the program and the actual start of the game.
 
-**Select**
+**Select** - 
 Resets the ```shape``` variables and prompts the user in selecting a new shape.
 
-**Create**
+**Create** - 
 Initializes ```layer``` environment to include the newly selected shape onto ```canvas```.
 
-**Edit**
+**Edit** - 
 Updates the ```layer``` with the current state of ```shape``` overlayed onto ```canvas```.
 
-**Move Up**
+**Move Up** - 
 Decrements ```shape``` y coordinate ```shape.y``` to move the shape up on the matrix
 
-**Move Down**
+**Move Down** - 
 Increments ```shape``` y coordinate ```shape.y``` to move the shape down on the matrix
 
-**Move Left**
+**Move Left** - 
 Decrements ```shape``` x coordinate ```shape.x``` to move the shape left on the matrix
 
-**Move Up**
+**Move Up** - 
 Increments ```shape``` x coordinate ```shape.x``` to move the shape right on the matrix
 
-**Rotate**
+**Rotate** - 
 Changes ```shape``` Pix ```shape.pix``` based on it's current orientation ```shape.orientation```
 
 **Place**
