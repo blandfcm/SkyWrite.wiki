@@ -9,7 +9,7 @@
 * https://www.adafruit.com/product/2345
 * https://learn.adafruit.com/adafruit-rgb-matrix-plus-real-time-clock-hat-for-raspberry-pi/overview
 
-**Adafruit Matrix HAT Library
+**Adafruit Matrix HAT Library**
 * https://github.com/adafruit/rpi-rgb-led-matrix
 
 **State Machine Template**
